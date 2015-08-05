@@ -13,7 +13,16 @@ function encode(num) {
     return out;
 }
 
+function decode(str) {
+    var num = 0;
+    for (var i = 0; i < str.length; i++) {
+        num = num * 62 + ALPHABET.indexOf(str[i]);
+    }
+    return num;
+}
+
 module.exports = {
     ALPHABET: ALPHABET,
-    encode: encode
+    encode: encode,
+    decode: decode
 };
