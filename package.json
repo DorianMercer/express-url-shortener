@@ -1,0 +1,16 @@
+{
+  "name": "express-url-shortener",
+  "version": "1.0.0",
+  "description": "A URL shortener with Base62 codes and click analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "express": "^4.13.3",
+    "body-parser": "^1.14.1",
+    "mongodb": "^2.0.46"
+  },
+  "license": "MIT"
+}
