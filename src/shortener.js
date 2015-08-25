@@ -36,8 +36,21 @@ function shorten(store, url, cb) {
     });
 }
 
+// Resolve a code to its link and count the click.
+function resolve(store, code, cb) {
+    store.get(code, function (err, link) {
+        if (err) { return cb(err); }
+        if (!link) { return cb(null, null); }
+        store.incrementClicks(code, function (err2) {
+            if (err2) { return cb(err2); }
+            cb(null, link);
+        });
+    });
+}
+
 module.exports = {
     randomCode: randomCode,
     generateUniqueCode: generateUniqueCode,
-    shorten: shorten
+    shorten: shorten,
+    resolve: resolve
 };
