@@ -26,4 +26,11 @@ MemoryStore.prototype.all = function (cb) {
     cb(null, out);
 };
 
+MemoryStore.prototype.incrementClicks = function (code, cb) {
+    if (this.links[code]) {
+        this.links[code].clicks += 1;
+    }
+    cb(null);
+};
+
 module.exports = MemoryStore;

@@ -14,5 +14,11 @@ store.save('abc', 'http://example.com', function (err, link) {
 
 store.exists('abc', function (err, exists) {
     assert.strictEqual(exists, true);
-    console.log('memory store ok');
+});
+
+store.incrementClicks('abc', function () {
+    store.get('abc', function (err, link) {
+        assert.strictEqual(link.clicks, 1);
+        console.log('memory store ok');
+    });
 });

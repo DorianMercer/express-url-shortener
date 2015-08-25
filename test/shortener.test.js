@@ -19,5 +19,15 @@ var fakeStore = {
 shortener.shorten(fakeStore, 'http://x.com', function (err, link) {
     assert.ok(!err);
     assert.strictEqual(calls, 3);
-    console.log('shortener + collision retry ok');
+    // resolve counts clicks
+var store2 = new MemoryStore();
+shortener.shorten(store2, 'http://docs.example.com', function (err, link) {
+    shortener.resolve(store2, link.code, function (err2, resolved) {
+        assert.strictEqual(resolved.url, 'http://docs.example.com');
+        store2.get(link.code, function (e, l) {
+            assert.strictEqual(l.clicks, 1);
+            console.log('shortener + collision retry ok');
+        });
+    });
+});
 });
