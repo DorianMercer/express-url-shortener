@@ -28,6 +28,13 @@ app.get('/api/links', function (req, res) {
     });
 });
 
+app.get('/api/links/:code/stats', function (req, res) {
+    store.get(req.params.code, function (err, link) {
+        if (!link) { return res.status(404).json({ error: 'not found' }); }
+        res.json(link);
+    });
+});
+
 app.get('/:code', function (req, res) {
     shortener.resolve(store, req.params.code, function (err, link) {
         if (err || !link) {
