@@ -26,7 +26,15 @@ shortener.shorten(store2, 'http://docs.example.com', function (err, link) {
         assert.strictEqual(resolved.url, 'http://docs.example.com');
         store2.get(link.code, function (e, l) {
             assert.strictEqual(l.clicks, 1);
-            console.log('shortener + collision retry ok');
+            // custom alias
+var store3 = new MemoryStore();
+shortener.shorten(store3, 'http://team.example.com', 'team', function (err, link) {
+    assert.strictEqual(link.code, 'team');
+    shortener.shorten(store3, 'http://other.com', 'team', function (err2) {
+        assert.ok(err2);  // alias already taken
+        console.log('shortener + collision retry ok');
+    });
+});
         });
     });
 });

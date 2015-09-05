@@ -29,7 +29,18 @@ function generateUniqueCode(store, cb) {
     tryOnce();
 }
 
-function shorten(store, url, cb) {
+function shorten(store, url, alias, cb) {
+    if (typeof alias === 'function') {
+        cb = alias;
+        alias = null;
+    }
+    if (alias) {
+        return store.exists(alias, function (err, exists) {
+            if (err) { return cb(err); }
+            if (exists) { return cb(new Error('alias already taken')); }
+            store.save(alias, url, cb);
+        });
+    }
     generateUniqueCode(store, function (err, code) {
         if (err) { return cb(err); }
         store.save(code, url, cb);
