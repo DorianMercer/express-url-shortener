@@ -3,9 +3,12 @@ var bodyParser = require('body-parser');
 var path = require('path');
 var shortener = require('./src/shortener');
 var MemoryStore = require('./src/store/memory-store');
+var MongoStore = require('./src/store/mongo-store');
 
 var app = express();
-var store = new MemoryStore();
+var store = process.env.MONGO_URL
+    ? new MongoStore(process.env.MONGO_URL)
+    : new MemoryStore();
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
