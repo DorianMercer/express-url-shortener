@@ -12,4 +12,16 @@ Analytics.prototype.record = function (code, info) {
     });
 };
 
+Analytics.prototype.clicksFor = function (code) {
+    return this.clicks.filter(function (c) { return c.code === code; }).length;
+};
+
+Analytics.prototype.daily = function (code) {
+    var out = {};
+    this.clicks.forEach(function (c) {
+        if (c.code === code) { out[c.at] = (out[c.at] || 0) + 1; }
+    });
+    return out;
+};
+
 module.exports = Analytics;
