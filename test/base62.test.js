@@ -1,5 +1,5 @@
 var assert = require('assert');
-var base62 = require('../src/base62');
+var base62 = require('../src/core/base62');
 
 assert.strictEqual(base62.encode(0), '0');
 assert.strictEqual(base62.encode(61), 'Z');

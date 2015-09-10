@@ -1,5 +1,5 @@
 var assert = require('assert');
-var shortener = require('../src/shortener');
+var shortener = require('../src/core/shortener');
 var MemoryStore = require('../src/store/memory-store');
 
 // happy path

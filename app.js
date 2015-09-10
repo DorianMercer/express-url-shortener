@@ -1,7 +1,7 @@
 var express = require('express');
 var bodyParser = require('body-parser');
 var path = require('path');
-var shortener = require('./src/shortener');
+var shortener = require('./src/core/shortener');
 var MemoryStore = require('./src/store/memory-store');
 var MongoStore = require('./src/store/mongo-store');
 
