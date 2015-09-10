@@ -38,6 +38,10 @@ app.get('/api/links/:code/stats', function (req, res) {
     });
 });
 
+app.get('/health', function (req, res) {
+    res.json({ status: 'ok' });
+});
+
 app.get('/:code', function (req, res) {
     shortener.resolve(store, req.params.code, function (err, link) {
         if (err || !link) {
