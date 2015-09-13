@@ -24,4 +24,13 @@ Analytics.prototype.daily = function (code) {
     return out;
 };
 
+Analytics.prototype.topReferrers = function (code) {
+    var out = {};
+    this.clicks.forEach(function (c) {
+        if (c.code === code) { out[c.referrer] = (out[c.referrer] || 0) + 1; }
+    });
+    return Object.keys(out).map(function (k) { return { referrer: k, count: out[k] }; })
+        .sort(function (a, b) { return b.count - a.count; });
+};
+
 module.exports = Analytics;
