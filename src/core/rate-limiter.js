@@ -16,4 +16,17 @@ TokenBucket.prototype.take = function (now) {
     return false;
 };
 
-module.exports = { TokenBucket: TokenBucket };
+function RateLimiter(capacity, refillPerSec) {
+    this.capacity = capacity;
+    this.refillPerSec = refillPerSec;
+    this.buckets = {};
+}
+
+RateLimiter.prototype.allow = function (key, now) {
+    if (!this.buckets[key]) {
+        this.buckets[key] = new TokenBucket(this.capacity, this.refillPerSec);
+    }
+    return this.buckets[key].take(now == null ? Date.now() : now);
+};
+
+module.exports = { TokenBucket: TokenBucket, RateLimiter: RateLimiter };
