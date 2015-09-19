@@ -15,4 +15,13 @@ ApiKeys.prototype.create = function (owner) {
     return raw;
 };
 
+ApiKeys.prototype.validate = function (raw) {
+    var rec = this.keys[this._hash(raw)];
+    return rec ? { owner: rec.owner } : null;
+};
+
+ApiKeys.prototype.revoke = function (raw) {
+    delete this.keys[this._hash(raw)];
+};
+
 module.exports = ApiKeys;
