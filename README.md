@@ -29,3 +29,20 @@ modules live in `src/core/` and are each unit tested.
 
 The Base62 codec and the shortener live in `src/core/` and are unit tested with
 plain Node (no database needed).
+
+
+## Screenshots
+
+| Create a link | Dashboard |
+|---------------|-----------|
+| ![Create](docs/screenshots/create-link.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| Link analytics | Not found |
+|----------------|-----------|
+| ![Stats](docs/screenshots/stats.png) | ![404](docs/screenshots/not-found.png) |
+
+### Short-code algorithm and data model
+
+| Base62 + collision retry | Data model |
+|--------------------------|------------|
+| ![Algorithm](docs/screenshots/algorithm.png) | ![Schema](docs/screenshots/db-schema.png) |
